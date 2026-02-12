@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Attendance System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="logo"><img src="clock.png" alt="Company Logo"></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#clockSection">Clock-In</a></li>
+    <li><a href="#attendanceSection">Attendance</a></li>
+    <li><a href="#exportSection">Export</a></li>
+    <li><a href="#aboutSection">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1>Attendance System</h1>
+    <p>Manage employee attendance efficiently and professionally.</p>
+  </div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section id="loginSection" class="card">
+  <h2>Admin Login</h2>
+  <input type="password" id="password" placeholder="Enter Password">
+  <button onclick="login()">Login</button>
+  <p id="loginError" class="error"></p>
+</section>
+
+<!-- CLOCK-IN SECTION -->
+<section id="clockSection" class="card" style="display:none;">
+  <h2>Clock-In / Clock-Out</h2>
+  <div class="form-group">
+    <input type="text" id="employeeName" placeholder="Employee Name">
+    <select id="department" onchange="updatePositions()">
+      <option value="">Select Department</option>
+      <option value="Front Desk">Front Desk</option>
+      <option value="Housekeeping">Housekeeping</option>
+      <option value="Kitchen">Kitchen</option>
+      <option value="Lounge">Lounge</option>
+      <option value="Others">Others</option>
+    </select>
+    <select id="position">
+      <option value="">Select Position</option>
+    </select>
+  </div>
+  <div class="buttons">
+    <button id="clockInBtn" onclick="clockIn()">Clock In</button>
+    <button id="clockOutBtn" onclick="clockOut()">Clock Out</button>
+  </div>
+</section>
+
+<!-- ATTENDANCE TABLE SECTION -->
+<section id="attendanceSection" class="card" style="display:none;">
+  <h2>Today's Attendance</h2>
+  <div class="filters">
+    <select id="filterDept" onchange="render()">
+      <option value="">All Departments</option>
+      <option value="Front Desk">Front Desk</option>
+      <option value="Housekeeping">Housekeeping</option>
+      <option value="Kitchen">Kitchen</option>
+      <option value="Lounge">Lounge</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <select id="filterPos" onchange="render()">
+      <option value="">All Positions</option>
+    </select>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Position</th>
+          <th>Clock In</th>
+          <th>Clock Out</th>
+        </tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXPORT SECTION -->
+<section id="exportSection" class="card" style="display:none;">
+  <h2>Export Attendance</h2>
+  <button onclick="exportCSV()">Export CSV</button>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="aboutSection" class="card">
+  <h2>About</h2>
+  <p>This system is designed for efficient employee attendance management. Developed for modern workplaces with responsive, professional, and user-friendly design.</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
